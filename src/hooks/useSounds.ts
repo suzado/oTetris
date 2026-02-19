@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { GameState, GameAction } from '../game/types';
 import { sounds } from '../game/sounds';
 
@@ -10,7 +10,6 @@ export function useSounds(
 
   const dispatch = useCallback(
     (action: GameAction) => {
-      const prev = prevRef.current;
       rawDispatch(action);
 
       // Action-based sounds (fired immediately on input)
@@ -29,17 +28,15 @@ export function useSounds(
         default:
           break;
       }
-
-      // We can't read new state here synchronously (React batches updates),
-      // so state-based sounds are handled in the effect below.
-      void prev;
     },
     [rawDispatch],
   );
 
   // State-based sounds: compare previous and current state
-  const prev = prevRef.current;
-  if (prev !== state) {
+  useEffect(() => {
+    const prev = prevRef.current;
+    if (prev === state) return;
+
     if (state.lines > prev.lines) {
       const cleared = state.lines - prev.lines;
       sounds.lineClear(cleared);
@@ -61,7 +58,7 @@ export function useSounds(
     }
 
     prevRef.current = state;
-  }
+  }, [state]);
 
   return dispatch;
 }

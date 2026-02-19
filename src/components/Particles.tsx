@@ -1,4 +1,4 @@
-import { useEffect, useRef, memo } from 'react';
+import { useEffect, useRef, useMemo, memo } from 'react';
 import type { Particle as ParticleData } from '../hooks/useParticles';
 import './Particles.css';
 
@@ -36,11 +36,16 @@ const SingleParticle = memo(function SingleParticle({
   }, [particle.id, onDone]);
 
   // Spread sideways and downward (impact splash)
-  const angle = Math.random() * Math.PI - Math.PI; // -PI to 0 = bottom half-circle
-  const speed = 20 + Math.random() * 40;
-  const dx = Math.cos(angle) * speed * 1.5; // wider horizontal spread
-  const dy = Math.abs(Math.sin(angle)) * speed * 0.6 + 5; // always downward
-  const size = 2 + Math.random() * 4;
+  const { dx, dy, size } = useMemo(() => {
+    const angle = Math.random() * Math.PI - Math.PI; // -PI to 0 = bottom half-circle
+    const speed = 20 + Math.random() * 40;
+    return {
+      dx: Math.cos(angle) * speed * 1.5, // wider horizontal spread
+      dy: Math.abs(Math.sin(angle)) * speed * 0.6 + 5, // always downward
+      size: 2 + Math.random() * 4,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [particle.id]);
 
   return (
     <div
