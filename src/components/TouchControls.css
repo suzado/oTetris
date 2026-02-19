@@ -1,0 +1,56 @@
+.touch-controls {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+.touch-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.touch-btn {
+  width: 64px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ccc;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-btn:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.touch-btn-sm {
+  width: 48px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.touch-btn-wide {
+  width: 140px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .touch-controls {
+    display: flex;
+  }
+}

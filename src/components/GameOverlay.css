@@ -1,0 +1,61 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 30, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.overlay-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.overlay-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 6px;
+}
+
+.overlay-hint {
+  font-size: 0.85rem;
+  color: #999;
+  margin: 0;
+}
+
+.overlay-score {
+  font-size: 1.4rem;
+  color: #f0f000;
+  margin: 0;
+}
+
+.overlay-btn {
+  margin-top: 8px;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #fff;
+  background: #a000f0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.overlay-btn:hover {
+  background: #b830ff;
+}
+
+.overlay-btn:active {
+  background: #8000c0;
+}

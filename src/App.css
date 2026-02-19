@@ -1,0 +1,54 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  background: #1a1a2e;
+  color: #eee;
+  font-family: 'Courier New', 'Courier', monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.game-container {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 100px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 8px;
+    justify-content: flex-start;
+    padding-top: 12px;
+  }
+
+  .game-container {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .side-panel {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    min-width: auto;
+  }
+
+  .score-panel {
+    flex-direction: row;
+    gap: 16px;
+  }
+}

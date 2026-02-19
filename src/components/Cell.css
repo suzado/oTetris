@@ -1,0 +1,22 @@
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.cell.filled {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.15);
+}
+
+.cell.empty {
+  background: #16162a;
+  border: 1px solid #1e1e3a;
+}
+
+.cell.ghost {
+  background: transparent;
+  border: 2px dashed;
+  opacity: 0.35;
+}
