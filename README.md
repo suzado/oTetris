@@ -1,73 +1,62 @@
-# React + TypeScript + Vite
+# oTetris
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A free, open-source Tetris clone built with React and TypeScript.
 
-Currently, two official plugins are available:
+**[Play now](https://suzado.github.io/oTetris/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## About
 
-## React Compiler
+This project was created as a hands-on exercise to learn **GitHub Actions** for CI/CD and **GitHub Pages** for static site hosting. Every push to `main` automatically lints, builds, and deploys the game — no manual steps required.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- **SRS rotation system** with wall kicks for authentic piece behavior
+- **7-bag randomizer** ensuring fair piece distribution
+- **Ghost piece** showing where the active piece will land
+- **Classic scoring** with increasing difficulty across 20 speed levels
+- **Touch controls** for mobile play (swipe and tap gestures)
+- **Sound effects** and **particle animations** on line clears
+- **Pause/resume** support
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Controls
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Action         | Keyboard     |
+|----------------|--------------|
+| Move left      | Arrow Left   |
+| Move right     | Arrow Right  |
+| Soft drop      | Arrow Down   |
+| Hard drop      | Space        |
+| Rotate CW      | Arrow Up     |
+| Rotate CCW     | Z            |
+| Pause          | Escape / P   |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+On mobile, use the on-screen buttons or swipe gestures on the board.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech Stack
+
+- **React 19** with functional components and hooks
+- **TypeScript** in strict mode
+- **Vite 7** for dev server and production builds
+- **GitHub Actions** for CI/CD (lint + build + deploy)
+- **GitHub Pages** for hosting
+
+## Architecture
+
+The codebase follows a three-layer architecture with strict separation of concerns:
+
+1. **Game Logic** (`src/game/`) — Pure TypeScript, zero React imports. A central `gameReducer` handles all state transitions.
+2. **Hooks** (`src/hooks/`) — Bridge between game logic and React. Each hook has a single responsibility (game loop, keyboard input, touch input, sounds, particles).
+3. **Components** (`src/components/`) — Presentational React components with co-located CSS.
+
+## Development
+
+```bash
+npm install
+npm run dev       # Start dev server with HMR
+npm run build     # Production build
+npm run lint      # Run ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## License
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+[MIT](LICENSE)
